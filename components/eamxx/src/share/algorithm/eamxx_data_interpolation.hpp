@@ -59,11 +59,10 @@ public:
                                    const util::TimeStamp& ref_ts = util::TimeStamp());
 
   // Setup time database for YearlyPeriodic time-dependent data interpolation
-  // ref_ts shifts raw file time values; start_ts selects the start of the
-  // twelve months period
+  // year_start_ts allows to select the 12 months window from a multi-year database.
+  // If unset, we pick the first timestamp from the first file
   void setup_periodic_time_database (const strvec_t& input_files,
-                                     const util::TimeStamp& start_ts = util::TimeStamp(),
-                                     const util::TimeStamp& ref_ts = util::TimeStamp());
+                                     const util::TimeStamp& year_start_ts = util::TimeStamp());
 
   // Setup for time-independent (static) data
   // time_index = -1: the file has no time dimension (or variables are not
