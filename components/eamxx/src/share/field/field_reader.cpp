@@ -173,6 +173,10 @@ void FieldReader::setup_internals ()
 
       auto f_dims = fl.names();
       auto f_extents = fl.dims();
+      for (int i=0; i<fl.rank(); ++i)
+        if (f_dims[i]=="dim")
+          f_dims[i] += std::to_string(f_extents[i]);
+
       auto var_dims = var.dim_names();
 
       if (fl.has_tag(COL) and latlon_in_file) {
